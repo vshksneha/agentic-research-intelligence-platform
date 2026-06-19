@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-researcher-api
+  namespace: ai-researcher
+  labels:
+    app: ai-researcher
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ai-researcher
+  template:
+    metadata:
+      labels:
+        app: ai-researcher
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/example/ai-researcher:latest # REPLACE with your registry/image
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: ai-researcher-config
+            - secretRef:
+                name: ai-researcher-secrets
+          resources:
+            limits:
+              cpu: "1"
+              memory: "1Gi"
+            requests:
+              cpu: "200m"
+              memory: "256Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5

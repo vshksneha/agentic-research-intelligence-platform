@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chroma
+  namespace: ai-researcher
+  labels:
+    app: chroma
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chroma
+  template:
+    metadata:
+      labels:
+        app: chroma
+    spec:
+      containers:
+        - name: chroma
+          # NOTE: Replace with the official Chroma server image or your managed endpoint
+          image: chroma/chromadb:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: CHROMA_DB_IMPL
+              value: "duckdb+parquet"
+          volumeMounts:
+            - name: chroma-data
+              mountPath: /data
+      volumes:
+        - name: chroma-data
+          emptyDir: {} # For dev only; replace with PVC for persistence

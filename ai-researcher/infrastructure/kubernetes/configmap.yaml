@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ai-researcher-config
+  namespace: ai-researcher
+data:
+  # Application configuration (override via secrets for sensitive values)
+  APP_ENV: "production"
+  API_PORT: "8000"
+  CHROMA_ENDPOINT: "http://chroma.ai-researcher.svc.cluster.local:8000"

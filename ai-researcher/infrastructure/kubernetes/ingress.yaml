@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ai-researcher-ingress
+  namespace: ai-researcher
+  annotations:
+    kubernetes.io/ingress.class: nginx
+spec:
+  rules:
+    - host: ai-researcher.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ai-researcher-api
+                port:
+                  number: 8000
+  # For TLS, create a TLS secret and uncomment below
+  # tls:
+  # - hosts:
+  #   - ai-researcher.example.com
+  #   secretName: ai-researcher-tls
